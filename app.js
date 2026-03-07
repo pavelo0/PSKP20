@@ -34,7 +34,17 @@ function readData() {
 		const data = fs.readFileSync(DATA_FILE, 'utf8');
 		return JSON.parse(data);
 	} catch (e) {
-		if (process.env.VERCEL) return { contacts: [] };
+		const defaultData = {
+			contacts: [
+				{ id: '1', name: 'Петров В.В.', phone: '22233344' },
+				{ id: '2', name: 'Сидоров С.С.', phone: '3334455' },
+				{ id: '3', name: 'Алексеев А.А.', phone: '444555CC' }
+			]
+		};
+		if (process.env.VERCEL) {
+			writeData(defaultData);
+			return defaultData;
+		}
 		throw e;
 	}
 }
