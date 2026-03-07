@@ -6,9 +6,7 @@ const path = require('path');
 
 const app = express();
 const PORT = process.env.PORT || 3000;
-const DATA_FILE = process.env.VERCEL
-	? path.join('/tmp', 'data.json')
-	: path.join(__dirname, 'data.json');
+const DATA_FILE = path.join(__dirname, 'data.json');
 
 app.engine(
 	'handlebars',
@@ -41,11 +39,8 @@ function readData() {
 				{ id: '3', name: 'Алексеев А.А.', phone: '444555CC' }
 			]
 		};
-		if (process.env.VERCEL) {
-			writeData(defaultData);
-			return defaultData;
-		}
-		throw e;
+		writeData(defaultData);
+		return defaultData;
 	}
 }
 
