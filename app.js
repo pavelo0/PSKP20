@@ -5,8 +5,10 @@ const fs = require('fs');
 const path = require('path');
 
 const app = express();
-const PORT = 3000;
-const DATA_FILE = path.join(__dirname, 'data.json');
+const PORT = process.env.PORT || 3000;
+const DATA_FILE = process.env.VERCEL
+	? path.join('/tmp', 'data.json')
+	: path.join(__dirname, 'data.json');
 
 app.engine(
 	'handlebars',
@@ -28,8 +30,13 @@ app.use(bodyParser.urlencoded({ extended: true }));
 app.use(express.static(path.join(__dirname, 'public')));
 
 function readData() {
-	const data = fs.readFileSync(DATA_FILE, 'utf8');
-	return JSON.parse(data);
+	try {
+		const data = fs.readFileSync(DATA_FILE, 'utf8');
+		return JSON.parse(data);
+	} catch (e) {
+		if (process.env.VERCEL) return { contacts: [] };
+		throw e;
+	}
 }
 
 function writeData(data) {
@@ -89,6 +96,10 @@ app.post('/Delete', (req, res) => {
 	res.redirect('/');
 });
 
-app.listen(PORT, () => {
-	console.log(`Server is running on http://localhost:${PORT}`);
-});
+module.exports = app;
+
+if (require.main === module) {
+	app.listen(PORT, () => {
+		console.log(`Server is running on http://localhost:${PORT}`);
+	});
+}
