@@ -101,6 +101,10 @@ app.post('/Delete', (req, res) => {
 	res.redirect('/');
 });
 
+app.use((req, res) => {
+	res.status(404).send('Not Found');
+});
+
 module.exports = app;
 
 if (require.main === module) {
