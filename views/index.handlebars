@@ -1,0 +1,10 @@
+<div class="container">
+    <div class="contacts-list">
+        {{#each contacts}}
+            {{> contact-row this}}
+        {{/each}}
+    </div>
+    <div class="action-section">
+        <a href="/Add" class="btn btn-add">Добавить</a>
+    </div>
+</div>

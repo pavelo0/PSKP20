@@ -1,0 +1,19 @@
+<div class="container">
+    <div class="contacts-list">
+        {{#each contacts}}
+            {{> contact-row this disabled=../disabled}}
+        {{/each}}
+    </div>
+    <div class="action-section">
+        <form method="POST" action="/Add" class="edit-form">
+            <div class="input-group">
+                <input type="text" name="name" placeholder="Имя" required class="input-name">
+                <input type="text" name="phone" placeholder="Телефон" required class="input-phone">
+            </div>
+            <div class="button-group">
+                <button type="submit" class="btn btn-submit">Добавить</button>
+                {{{cancelButton}}}
+            </div>
+        </form>
+    </div>
+</div>
