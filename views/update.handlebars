@@ -1,0 +1,21 @@
+<div class="container">
+    <div class="contacts-list">
+        {{#each contacts}}
+            {{> contact-row this disabled=../disabled}}
+        {{/each}}
+    </div>
+    <div class="action-section">
+        <form method="POST" action="/Update" class="edit-form">
+            <input type="hidden" name="id" value="{{selectedContact.id}}">
+            <div class="input-group">
+                <input type="text" name="name" value="{{selectedContact.name}}" required class="input-name" id="editName">
+                <input type="text" name="phone" value="{{selectedContact.phone}}" required class="input-phone" id="editPhone">
+            </div>
+            <div class="button-group">
+                <button type="submit" class="btn btn-submit">Изменить</button>
+                <button type="button" class="btn btn-delete" id="deleteBtn" onclick="deleteContact('{{selectedContact.id}}')">Удалить</button>
+                {{{cancelButton}}}
+            </div>
+        </form>
+    </div>
+</div>

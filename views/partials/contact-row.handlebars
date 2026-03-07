@@ -1,0 +1,11 @@
+{{#if disabled}}
+<div class="contact-row disabled">
+    <span class="contact-name">{{name}}</span>
+    <span class="contact-phone">{{phone}}</span>
+</div>
+{{else}}
+<a href="/Update?id={{id}}" class="contact-row">
+    <span class="contact-name">{{name}}</span>
+    <span class="contact-phone">{{phone}}</span>
+</a>
+{{/if}}
